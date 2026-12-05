@@ -80,7 +80,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 2px 0}
 <div class="shell">
   <div class="topbar">
     <div class="brand"><div class="logo" id="eventCarBadge">48</div><div><h1>DACC Race Engineer</h1><div class="sub" id="eventTitle">Loading…</div></div></div>
-    <div style="display:flex;gap:8px;align-items:center"><span class="badge">V5.4.35</span><span class="badge" id="modeBadge">Standalone</span><span class="badge" id="syncBadge">LOCAL</span><span class="badge" id="roleBadge">RACE CONTROL</span><span class="badge" id="statusBadge">PRE-RACE</span><button class="badge" id="headerJoinCodeBtn" disabled>Join code —</button><button id="notifyBtn">Enable notifications</button><button id="saveBtn">Save</button><button id="exportBtn">Export JSON</button><label class="badge" style="cursor:pointer">Import JSON<input id="importFile" type="file" accept=".json" hidden></label></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="badge">V5.4.37</span><span class="badge" id="modeBadge">Standalone</span><span class="badge" id="syncBadge">LOCAL</span><span class="badge" id="roleBadge">RACE CONTROL</span><span class="badge" id="statusBadge">PRE-RACE</span><button class="badge" id="headerJoinCodeBtn" disabled>Join code —</button><button id="notifyBtn">Enable notifications</button><button id="saveBtn">Save</button><button id="exportBtn">Export JSON</button><label class="badge" style="cursor:pointer">Import JSON<input id="importFile" type="file" accept=".json" hidden></label></div>
   </div>
 
   <div class="grid">
@@ -161,7 +161,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 2px 0}
 
           <div class="tablewrap">
             <table id="stintTable">
-              <thead><tr><th>#</th><th>Driver</th><th>Laps</th><th>Brakes after</th><th>Lock</th><th>IRL Start</th><th>IRL Finish</th><th>Server Start</th><th>Server Finish</th><th>Remaining</th><th>Availability</th><th>Actual timing</th><th></th></tr></thead>
+              <thead><tr><th>#</th><th>Driver</th><th>Laps</th><th>Brakes after</th><th>Lock</th><th>IRL Start</th><th>IRL Finish</th><th>Server Start</th><th>Server Finish</th><th title="Official race time left when this stint ends">Remaining at finish</th><th>Availability</th><th>Actual timing</th><th></th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
@@ -341,7 +341,7 @@ footer{color:var(--muted);font-size:11px;padding:12px 2px 0}
       </section>
     </aside>
   </div>
-  <footer>DACC Race Engineer V5.4.35 • shared race timing, planning, and prep.</footer>
+  <footer>DACC Race Engineer V5.4.37 • shared race timing, planning, and prep.</footer>
 </div>
 
 <script>
@@ -653,9 +653,16 @@ function schedule(){
           ? state.runtime.serverRemainingAnchorSec
           : state.runtime.serverRemainingAnchorSec-(startElapsed-serverAnchorElapsed))
         : Math.max(0,e.raceHours*3600-startElapsed);
+    // Use the recorded starting countdown for completed stints. For the
+    // resynced current/future stints, project from the official reset instant.
+    const remainingAtFinish=Math.max(0,Number.isFinite(actual.finishElapsed)&&Number.isFinite(savedRemaining)
+      ? savedRemaining-drive
+      : Number.isFinite(state.runtime.serverRemainingAnchorSec) && Number.isInteger(anchorStint) && i>=anchorStint
+        ? state.runtime.serverRemainingAnchorSec-(finishElapsed-serverAnchorElapsed)
+        : e.raceHours*3600-finishElapsed);
     const availabilityFinish=stintAvailabilityEnd(i,state.stints.length,irlStart,irlFinish);
     rows.push({...st,i,start:irlStart,finish:irlFinish,serverStart,serverFinish,startElapsed,finishElapsed,
-      remaining,drive,plannedDrive,
+      remaining,remainingAtFinish,drive,plannedDrive,
       avail:availabilityContains(st.driver,irlStart,availabilityFinish),availabilityStatus:availabilityStatus(st.driver,irlStart,availabilityFinish),
       isActualStart:Number.isFinite(actual.startElapsed),isActualFinish:Number.isFinite(actual.finishElapsed)});
   });
@@ -1099,7 +1106,8 @@ function renderStintPrep(st,targetId,titleText,openByIndex){
   const title=document.createElement('strong');title.textContent=titleText;el.appendChild(title);
   const grid=document.createElement('div');grid.className='prepgrid';
   const brake=p.brakeInstruction==='Y'?'Yes':p.brakeInstruction==='N'?'No':p.brakeInstruction||(st.brakeChangeAfter?'After this stint':null);
-  for(const [name,value,wide] of [['Fuel',wholeFuel(p.fuel)],['Pit strat',p.pitStrategy],['BB',p.bb],['TC',p.tc],['Brake change',brake,true]]){
+  const remainingAtPit=schedule()[index]?.remainingAtFinish;
+  for(const [name,value,wide] of [['Server remaining at pit',Number.isFinite(remainingAtPit)?fmtSec(remainingAtPit):'—',true],['Fuel',wholeFuel(p.fuel)],['Pit strat',p.pitStrategy],['BB',p.bb],['TC',p.tc],['Brake change',brake,true]]){
     const item=document.createElement('span');item.textContent=`${name}: ${prepValue(value)}`;if(wide)item.className='prepwide';grid.appendChild(item)
   }
   el.appendChild(grid);
@@ -1433,10 +1441,10 @@ async function verifyGeneratedPrepPackage(zip,sheetPath,outputRows){
   }
 }
 async function buildMasterPrepWorkbook(file,sourceBook){
-    const rows=schedule(),headers=['Order','Stint','Driver','Target laps','Projected IRL start','Projected IRL finish','Projected server start','Projected server finish','Driving time','Preceding pit / changeover','Availability','Server temp','Air temp','Track temp','Load note','Pit Strat #','Fuel (L)','Fuel / lap (L)','Brake change after','Front ducts','Rear ducts','BB','TC','TC2','ABS','LF PSI','RF PSI','LR PSI','RR PSI','Notes'];
+    const rows=schedule(),headers=['Order','Stint','Driver','Target laps','Projected IRL start','Projected IRL finish','Projected server start','Projected server finish','Driving time','Preceding pit / changeover','Availability','Server temp','Air temp','Track temp','Load note','Pit Strat #','Fuel (L)','Fuel / lap (L)','Brake change after','Front ducts','Rear ducts','BB','TC','TC2','ABS','LF PSI','RF PSI','LR PSI','RR PSI','Notes','Server remaining at pit'];
     const outputRows=rows.map((row,index)=>{
       const stint=state.stints[index],prep=prepForStint(stint),preceding=index?Number(state.event.pitLossSec||0)+(state.stints[index-1].brakeChangeAfter?BRAKE_CHANGE_EXTRA_SEC:0):0;
-      return [index+1,`Stint ${index+1}`,label(row.driver),row.laps,secToClock(row.start),secToClock(row.finish),secToClock(row.serverStart),secToClock(row.serverFinish),fmtSec(row.drive),preceding,row.availabilityStatus||'',prep.serverTemp||'',prep.airTemp||'',prep.trackTemp||'','',index+1,wholeFuel(prep.fuel)||'',prep.fuelPerLap||'',stint.brakeChangeAfter?'Y':(prep.brakeInstruction||'N'),prep.frontDuct||'',prep.rearDuct||'',prep.bb||'',prep.tc||'',prep.tc2||'',prep.abs||'',prep.lf||'',prep.rf||'',prep.lr||'',prep.rr||'',prep.notes||''];
+      return [index+1,`Stint ${index+1}`,label(row.driver),row.laps,secToClock(row.start),secToClock(row.finish),secToClock(row.serverStart),secToClock(row.serverFinish),fmtSec(row.drive),preceding,row.availabilityStatus||'',prep.serverTemp||'',prep.airTemp||'',prep.trackTemp||'','',index+1,wholeFuel(prep.fuel)||'',prep.fuelPerLap||'',stint.brakeChangeAfter?'Y':(prep.brakeInstruction||'N'),prep.frontDuct||'',prep.rearDuct||'',prep.bb||'',prep.tc||'',prep.tc2||'',prep.abs||'',prep.lf||'',prep.rf||'',prep.lr||'',prep.rr||'',prep.notes||'',fmtSec(row.remainingAtFinish)];
     });
     const oldPrep=sourceBook.sheets['Stints & Prep']||[];
     const oldByStint=new Map(oldPrep.map(row=>[Number(String(row.cells.B||'').match(/^Stint\s+(\d+)$/i)?.[1]),row]).filter(([number])=>Number.isInteger(number)&&number>0));
@@ -1506,8 +1514,8 @@ async function buildMasterPrepWorkbook(file,sourceBook){
       const cell=Array.from(worksheet.getElementsByTagName('*')).find(node=>node.localName==='c'&&node.getAttribute('r')===reference);
       return Number(cell?.getAttribute('s')??fallback);
     };
-    const headerStyles=headers.map((_,index)=>styleAt(`${excelColumnName(index)}6`,0));
-    const bodyStyles=headers.map((_,index)=>styleAt(`${excelColumnName(index)}7`,0));
+    const headerStyles=headers.map((_,index)=>styleAt(`${excelColumnName(index)}6`,styleAt('AD6',0)));
+    const bodyStyles=headers.map((_,index)=>styleAt(`${excelColumnName(index)}7`,styleAt('AD7',0)));
     const endRow=6+outputRows.length;
     const newRows=[
       xlsxRow(1,['DACC_RACE_ENGINEER_PREP_V1'],[styleAt('A3',0)]),
@@ -1520,9 +1528,9 @@ async function buildMasterPrepWorkbook(file,sourceBook){
     while(sheetData.firstChild)sheetData.removeChild(sheetData.firstChild);
     for(const row of Array.from(rowSource.documentElement.children))sheetData.appendChild(worksheet.importNode(row,true));
     const dimension=Array.from(worksheet.documentElement.children).find(node=>node.localName==='dimension');
-    if(dimension)dimension.setAttribute('ref',`A1:AD${endRow}`);
+    if(dimension)dimension.setAttribute('ref',`A1:AE${endRow}`);
     const autoFilter=Array.from(worksheet.documentElement.children).find(node=>node.localName==='autoFilter');
-    if(autoFilter)autoFilter.setAttribute('ref',`A6:AD${endRow}`);
+    if(autoFilter)autoFilter.setAttribute('ref',`A6:AE${endRow}`);
     const validations=Array.from(worksheet.getElementsByTagName('*')).filter(node=>node.localName==='dataValidation');
     for(const validation of validations){
       const formula=Array.from(validation.children).find(node=>node.localName==='formula1')?.textContent||'';
@@ -1906,7 +1914,7 @@ function render(){
       <td style="text-align:center"><input type="checkbox" data-brake="${i}" ${r.brakeChangeAfter?'checked':''} ${locked?'disabled':''} title="Change brakes at the end of this stint (+45 seconds to pit time)"></td>
       <td style="text-align:center"><input class="lockbox" type="checkbox" data-lock="${i}" ${state.stints[i].locked?'checked':''} ${(!edit||(state.runtime.status!=='PRE-RACE'&&i<=cur))?'disabled':''} title="Keep this stint unchanged when regenerating"></td>
       <td>${secToClock(r.start)}${r.isActualStart?' <span class="actualbadge">ACTUAL</span>':''}</td><td>${secToClock(r.finish)}</td><td>${secToClock(r.serverStart)}${Number.isFinite(state.runtime.serverHistory?.[i]?.serverStart)?' <span class="actualbadge">ACTUAL</span>':''}</td><td>${secToClock(r.serverFinish)}</td>
-      <td ${i===cur&&state.runtime.status==='LIVE'?'id="currentStintRemaining" title="Live race time remaining"':''}>${fmtSec(i===cur&&state.runtime.status==='LIVE'?Math.ceil(raceRemainingSec(clockDisplayElapsed(elapsed))):r.remaining)}</td><td>${rowState}</td><td class="stintactions"><button data-actual="${i}" ${(!canSubmitTiming()||state.runtime.status==='PRE-RACE'||i>cur)?'disabled':''}>Set Actual Start</button> <button data-actual-finish="${i}" ${(!canSubmitTiming()||state.runtime.status==='PRE-RACE'||i>cur)?'disabled':''}>Set Actual Finish</button>${state.runtime.status==='LIVE'&&(i===cur||i===cur-1)?` <button data-now="${i}" title="${i===cur-1?'Correct the previous handover now without advancing the current driver':'Record the on-track handover; pit time is counted once'}" ${!canSubmitTiming()?'disabled':''}>FINISH NOW</button>`:''}</td>
+      <td title="Official race time remaining at this stint's finish">${fmtSec(r.remainingAtFinish)}</td><td>${rowState}</td><td class="stintactions"><button data-actual="${i}" ${(!canSubmitTiming()||state.runtime.status==='PRE-RACE'||i>cur)?'disabled':''}>Set Actual Start</button> <button data-actual-finish="${i}" ${(!canSubmitTiming()||state.runtime.status==='PRE-RACE'||i>cur)?'disabled':''}>Set Actual Finish</button>${state.runtime.status==='LIVE'&&(i===cur||i===cur-1)?` <button data-now="${i}" title="${i===cur-1?'Correct the previous handover now without advancing the current driver':'Record the on-track handover; pit time is counted once'}" ${!canSubmitTiming()?'disabled':''}>FINISH NOW</button>`:''}</td>
       <td><div class="rowbtns">
         <button data-up="${i}" ${(!edit || (state.runtime.status!=='PRE-RACE' && i<=cur+1))?'disabled':''}>↑</button>
         <button data-down="${i}" ${(!edit || (state.runtime.status!=='PRE-RACE' && i<=cur))?'disabled':''}>↓</button>
@@ -3173,6 +3181,5 @@ await initShared();render();
 
 </body>
 </html>
-
 
 
