@@ -1,19 +1,21 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>DACC · Driver links</title>
 <style>*{box-sizing:border-box}body{background:#0d1014;color:#f4f6fa;font:16px system-ui,sans-serif;margin:0}main{max-width:660px;margin:auto;padding:24px 18px}h1{font-size:2rem;margin:.8rem 0}p,label{color:#bec8d3;line-height:1.5}section{margin:1.3rem 0;background:#171c23;padding:18px;border-radius:10px}input,button{font:inherit;border-radius:6px;padding:10px}input{background:#10151a;color:white;border:1px solid #536070;max-width:100%}button{cursor:pointer;border:0;background:#d4fc48;color:#14181c;font-weight:650}ul{list-style:none;padding:0}li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #38404a;padding:12px 0}a{color:#a1d9ff}form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#privateUrl{width:100%;margin-bottom:10px}button:disabled{opacity:.5}</style>
-<script src="./api.js"></script></head><body><main><a href="./">Stint analysis</a><h1>Driver rating links</h1><p>Send the public dashboard to the team in Discord. Send each private rating link directly to its driver.</p>
-<p id="status" role="status">Checking manager access…</p><div id="controls" hidden><section><h2>Drivers</h2><ul id="drivers"></ul><form id="add"><label>New driver PSN <input id="psn" required maxlength="32" pattern="[-a-zA-Z0-9_]{1,32}"></label><button>Create link</button></form></section>
-<section id="result" hidden><h2 id="title"></h2><label>Private rating link <input id="privateUrl" readonly></label><button id="copy">Copy link</button><p>This link opens only this driver's ratings for editing. Save it before leaving this page.</p></section></div></main>
+<script src="./api.js"></script></head><body><main><a href="./">Stint analysis</a><h1>Driver access</h1><p>Send the public dashboard to the team in Discord. Send each driver their PIN privately. They can enter it under Ratings &amp; tyres on their own run.</p>
+<p id="status" role="status">Checking manager access…</p><div id="controls" hidden><section><h2>Drivers</h2><ul id="drivers"></ul><form id="add"><label>New driver PSN <input id="psn" required maxlength="32" pattern="[-a-zA-Z0-9_]{1,32}"></label><button>Create PIN</button></form></section>
+<section id="result" hidden><h2 id="title"></h2><label><span id="credentialLabel">Driver credential</span> <input id="privateUrl" readonly></label><button id="copy">Copy</button><p>Keep this credential private. Copy it before leaving this page.</p></section></div></main>
 <script>
 const el=id=>document.getElementById(id)
 const secret=fragmentKey('manager',/^[A-Za-z0-9_-]{43}$/)
 let drivers=[],busy=false
 async function refresh(){
  drivers=await stintRpc('drivers',{secret})
- el('drivers').replaceChildren(...drivers.map(({psn,issued})=>{
+ el('drivers').replaceChildren(...drivers.map(({psn,issued,hasPin})=>{
    const row=document.createElement('li'),name=document.createElement('strong'),button=document.createElement('button')
    name.textContent=psn;button.textContent=issued?'Replace link':'Create link';button.onclick=()=>issue(psn)
-   row.append(name,button);return row
+   const pinButton=document.createElement('button')
+   pinButton.textContent=hasPin?'Replace PIN':'Create PIN';pinButton.onclick=()=>issuePin(psn,hasPin)
+   row.append(name,pinButton,button);return row
  }))
  el('controls').hidden=false
 }
@@ -24,12 +26,22 @@ async function issue(driver){
  try{
    const token=await stintRpc('issue',{secret,driver})
    const url=new URL('./',location.href);url.hash='driver='+token
-   el('title').textContent='Private link for '+driver;el('privateUrl').value=url.href;el('result').hidden=false
+   el('credentialLabel').textContent='Private rating link';el('title').textContent='Private link for '+driver;el('privateUrl').value=url.href;el('result').hidden=false
    el('status').textContent='Link created.';el('psn').value='';await refresh();el('result').scrollIntoView()
  }catch(e){el('status').textContent=e.message}finally{busy=false}
 }
-el('add').onsubmit=e=>{e.preventDefault();issue(el('psn').value.trim().toLowerCase())}
-el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('privateUrl').value);el('status').textContent='Private link copied.'}catch{el('privateUrl').select();el('status').textContent='Copy the selected link.'}}
+async function issuePin(driver,hasPin){
+ if(busy||(hasPin&&!confirm('Replace the PIN for '+driver+' and lock their remembered devices?')))return
+ busy=true
+ try{
+   const pin=await stintRpc('issue_pin',{secret,driver})
+   el('title').textContent='PIN for '+driver;el('credentialLabel').textContent='Private driver PIN'
+   el('privateUrl').value=pin;el('result').hidden=false;el('status').textContent='PIN created.'
+   el('psn').value='';await refresh();el('result').scrollIntoView()
+ }catch(e){el('status').textContent=e.message}finally{busy=false}
+}
+el('add').onsubmit=e=>{e.preventDefault();const driver=el('psn').value.trim().toLowerCase();issuePin(driver,drivers.some(d=>d.psn===driver&&d.hasPin))}
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('privateUrl').value);el('status').textContent='Copied.'}catch{el('privateUrl').select();el('status').textContent='Copy the selected link.'}}
 if(secret)refresh().then(()=>el('status').textContent='').catch(()=>el('status').textContent='Could not verify this manager link. Open your saved link and try again.')
 else el('status').textContent='Open Matt’s private manager link to manage driver access.'
 </script></body></html>

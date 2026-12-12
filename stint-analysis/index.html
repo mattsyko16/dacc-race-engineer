@@ -260,14 +260,14 @@ function recordedTyres(record,mins) {
 function ratingForm(){
   if(!visitor.owner && visitor.psn!==d.user.toLowerCase()){
     const rec=runRegister[registryId(s,d)]||{}
-    return '<section class="box section"><h2>'+esc(d.alias)+' · Ratings &amp; tyres</h2>'+flags(rec)+ratingNames.map((name,i)=>metric(name,rec.ratings?.[i]||'–')).join('')+recordedTyres(rec,rec.minutes||calc(d).mins)+'<p>'+ (visitor.psn?'Select your own stint to submit ratings or a screenshot.':'Open your private driver link from Matt to rate your own runs. You can view results here anytime.')+'</p></section>'
+    return '<section class="box section"><h2>'+esc(d.alias)+' · Ratings &amp; tyres</h2>'+flags(rec)+ratingNames.map((name,i)=>metric(name,rec.ratings?.[i]||'–')).join('')+recordedTyres(rec,rec.minutes||calc(d).mins)+pinForm()+'</section>'
   }
   const id=registryId(s,d), record=runRegister[id]||{}, ratings=d.o.ratingDraft||record.ratings||[]
   const m=calc(d), published=record.ratings?.filter(v=>Number.isInteger(v)).length||0
   return '<section class="box section"><div class=row><h2>'+esc(d.alias)+' · Driver ratings</h2><span class=pill>'+esc(record.status||'Unofficial')+'</span></div><p>'+esc(s.name)+' · '+esc(d.car)+' #'+esc(d.num)+'</p><p>Rate each item from 1 (low) to 5 (high). '+published+' of 5 recorded centrally.</p>'+flags(record)+
     ratingNames.map((name,i)=>'<fieldset><legend>'+name+'</legend>'+[1,2,3,4,5].map(v=>'<label class="rate"><input type="radio" name="rating'+i+'" value="'+v+'" '+(ratings[i]===v?'checked':'')+' onchange="setScore('+i+','+v+')"><span>'+v+'</span></label>').join('')+'</fieldset>').join('')+
     '<p id="draftStatus" role=status></p><label class="evidence">Choose the Discord tyre screenshot, or paste the image here<input type=file accept="image/*" id="rubberFile" onchange="selectPhoto(this.files[0])"></label><p id="photoInfo" role=status></p><button class=primary id=submitEntry onclick="sendEntry()">Submit ratings / screenshot</button> <button onclick="exportPhoto()">Save Discord image</button><p id="exportStatus" role=status>Submit from this device. You can add missing scores or a screenshot later.</p></section>'+
-    phoneUpload()+'<section class="box section"><h2>Recorded tyre metrics</h2>'+recordedTyres(record,record.minutes||m.mins)+metric('Fuel per lap',record.fuel?record.fuel+' L':'—')+metric('Recorded stability rating',published===5?sum(record.ratings)+' / 25':'Awaiting ratings')+'</section>'
+    '<button type="button" onclick="forgetDriver()">Lock driver access on this device</button>'+phoneUpload()+'<section class="box section"><h2>Recorded tyre metrics</h2>'+recordedTyres(record,record.minutes||m.mins)+metric('Fuel per lap',record.fuel?record.fuel+' L':'—')+metric('Recorded stability rating',published===5?sum(record.ratings)+' / 25':'Awaiting ratings')+'</section>'
 }
 function setScore(i,value){
   const record=runRegister[registryId(s,d)]||{}
@@ -387,7 +387,32 @@ async function sendEntry(){
 
 function phoneUpload(){return ''}
 const visitor={owner:false,psn:null}
-const driverPass=fragmentKey('driver',/^[a-f0-9]{64}$/)
+const deviceKey='dacc-stint-pin-session'
+let driverPass=fragmentKey('driver',/^[a-f0-9]{64}$/)
+if(!driverPass){try{driverPass=localStorage.getItem(deviceKey)||''}catch{}}
+function forgetDriver(){
+  driverPass='';visitor.psn=null;photo=null
+  try{localStorage.removeItem(deviceKey);sessionStorage.removeItem('dacc-stint-driver')}catch{}
+  render()
+}
+function pinForm(){
+  return '<form onsubmit="unlockStint(event)"><label>Driver PIN for '+esc(d.user)+' <input name="pin" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{8}" minlength="8" maxlength="8" required></label> <button>Unlock ratings</button><p role="status"></p></form>'
+}
+async function unlockStint(event){
+  event.preventDefault()
+  const form=event.currentTarget, driver=d.user.toLowerCase(), button=form.querySelector('button'), status=form.querySelector('[role=status]')
+  button.disabled=true
+  try{
+    const pass=await stintRpc('unlock',{driver,pin:form.elements.pin.value})
+    form.elements.pin.value=''
+    if(!pass){status.textContent='Check the driver and eight-digit PIN. After repeated attempts, try again in 15 minutes.';return}
+    if(!form.isConnected)return
+    visitor.psn=driver;driverPass=pass
+    try{sessionStorage.removeItem('dacc-stint-driver');localStorage.setItem(deviceKey,pass)}catch{}
+    render()
+  }catch{status.textContent='Could not reach the dashboard. Try again.'}
+  finally{button.disabled=false}
+}
 const runRegister={}
 let resultsVersion=null
 async function startDashboard(){
@@ -399,7 +424,7 @@ async function startDashboard(){
   }catch{warning='Showing saved results. Live data is temporarily unavailable.'}
   if(driverPass){
     try{visitor.psn=await stintRpc('driver',{pass:driverPass})
-      if(!visitor.psn)warning='This private link has been replaced or is invalid. Ask Matt for your current link.'
+      if(!visitor.psn){driverPass='';try{localStorage.removeItem(deviceKey);sessionStorage.removeItem('dacc-stint-driver')}catch{};warning='Select your run and enter your PIN to unlock ratings.'}
     }catch{warning='Could not check your driver link. Reload the page to try again.'}
   }
   Object.assign(runRegister,payload.records)
