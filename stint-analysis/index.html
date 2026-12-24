@@ -78,6 +78,8 @@ body{--team-car:url(data:image/webp;base64,UklGRoyjAABXRUJQVlA4IICjAABw5wKdASq2A
 .masthead:before{background:linear-gradient(#4f43ce 0 55%,#e14a9a 55% 100%)}
 @media(max-width:480px){.teamBadge{width:44px;height:44px}.brand{gap:5px}}
 
+.circuitPicker select{min-width:150px}
+@media(max-width:720px){.dashTools .circuitPicker{grid-row:1}.dashTools .sessionPicker{grid-row:2}.dashTools .resultSwitch{grid-row:3;min-width:0}.dashTools:has(.sessionPicker select[hidden]) .resultSwitch{grid-row:2}}
 .timingTable .sessionCell{white-space:normal;overflow-wrap:anywhere}
 .timingTable .sessionCell small{display:block;margin:3px 0 0;white-space:normal;line-height:1.4}
 @media(max-width:720px){
@@ -88,12 +90,34 @@ body{--team-car:url(data:image/webp;base64,UklGRoyjAABXRUJQVlA4IICjAABw5wKdASq2A
   .timingTable .completionCell,.timingTable .entry small{white-space:normal}
 }
 </style><body><style>#alldriver0:not(:checked)~.staticPlot .line0{display:none}#alldriver0:not(:checked)~.staticPlot .line17{display:none}#alldriver0:not(:checked)~.staticPlot .line20{display:none}#alldriver1:not(:checked)~.staticPlot .line1{display:none}#alldriver1:not(:checked)~.staticPlot .line3{display:none}#alldriver1:not(:checked)~.staticPlot .line8{display:none}#alldriver1:not(:checked)~.staticPlot .line10{display:none}#alldriver2:not(:checked)~.staticPlot .line2{display:none}#alldriver2:not(:checked)~.staticPlot .line4{display:none}#alldriver2:not(:checked)~.staticPlot .line5{display:none}#alldriver2:not(:checked)~.staticPlot .line6{display:none}#alldriver2:not(:checked)~.staticPlot .line12{display:none}#alldriver2:not(:checked)~.staticPlot .line13{display:none}#alldriver2:not(:checked)~.staticPlot .line14{display:none}#alldriver2:not(:checked)~.staticPlot .line15{display:none}#alldriver2:not(:checked)~.staticPlot .line16{display:none}#alldriver2:not(:checked)~.staticPlot .line18{display:none}#alldriver3:not(:checked)~.staticPlot .line7{display:none}#alldriver3:not(:checked)~.staticPlot .line9{display:none}#alldriver3:not(:checked)~.staticPlot .line11{display:none}#alldriver3:not(:checked)~.staticPlot .line19{display:none}#alldriver3:not(:checked)~.staticPlot .line21{display:none}#allrun0:not(:checked)~.staticPlot .line0{display:none}#allrun1:not(:checked)~.staticPlot .line1{display:none}#allrun2:not(:checked)~.staticPlot .line2{display:none}#allrun3:not(:checked)~.staticPlot .line3{display:none}#allrun4:not(:checked)~.staticPlot .line4{display:none}#allrun5:not(:checked)~.staticPlot .line5{display:none}#allrun6:not(:checked)~.staticPlot .line6{display:none}#allrun7:not(:checked)~.staticPlot .line7{display:none}#allrun8:not(:checked)~.staticPlot .line8{display:none}#allrun9:not(:checked)~.staticPlot .line9{display:none}#allrun10:not(:checked)~.staticPlot .line10{display:none}#allrun11:not(:checked)~.staticPlot .line11{display:none}#allrun12:not(:checked)~.staticPlot .line12{display:none}#allrun13:not(:checked)~.staticPlot .line13{display:none}#allrun14:not(:checked)~.staticPlot .line14{display:none}#allrun15:not(:checked)~.staticPlot .line15{display:none}#allrun16:not(:checked)~.staticPlot .line16{display:none}#allrun17:not(:checked)~.staticPlot .line17{display:none}#allrun18:not(:checked)~.staticPlot .line18{display:none}#allrun19:not(:checked)~.staticPlot .line19{display:none}#allrun20:not(:checked)~.staticPlot .line20{display:none}#allrun21:not(:checked)~.staticPlot .line21{display:none}#officialdriver0:not(:checked)~.staticPlot .line0{display:none}#officialdriver0:not(:checked)~.staticPlot .line17{display:none}#officialdriver1:not(:checked)~.staticPlot .line6{display:none}#officialdriver1:not(:checked)~.staticPlot .line18{display:none}#officialdriver2:not(:checked)~.staticPlot .line8{display:none}#officialdriver2:not(:checked)~.staticPlot .line10{display:none}#officialdriver3:not(:checked)~.staticPlot .line11{display:none}#officialdriver3:not(:checked)~.staticPlot .line21{display:none}#officialrun0:not(:checked)~.staticPlot .line0{display:none}#officialrun6:not(:checked)~.staticPlot .line6{display:none}#officialrun8:not(:checked)~.staticPlot .line8{display:none}#officialrun10:not(:checked)~.staticPlot .line10{display:none}#officialrun11:not(:checked)~.staticPlot .line11{display:none}#officialrun17:not(:checked)~.staticPlot .line17{display:none}#officialrun18:not(:checked)~.staticPlot .line18{display:none}#officialrun21:not(:checked)~.staticPlot .line21{display:none}#overlaydriver0:not(:checked)~.staticPlot .line0{display:none}#overlaydriver0:not(:checked)~.staticPlot .line17{display:none}#overlaydriver0:not(:checked)~.staticPlot .line20{display:none}#overlaydriver1:not(:checked)~.staticPlot .line1{display:none}#overlaydriver1:not(:checked)~.staticPlot .line3{display:none}#overlaydriver1:not(:checked)~.staticPlot .line8{display:none}#overlaydriver1:not(:checked)~.staticPlot .line10{display:none}#overlaydriver2:not(:checked)~.staticPlot .line2{display:none}#overlaydriver2:not(:checked)~.staticPlot .line4{display:none}#overlaydriver2:not(:checked)~.staticPlot .line5{display:none}#overlaydriver2:not(:checked)~.staticPlot .line6{display:none}#overlaydriver2:not(:checked)~.staticPlot .line12{display:none}#overlaydriver2:not(:checked)~.staticPlot .line13{display:none}#overlaydriver2:not(:checked)~.staticPlot .line14{display:none}#overlaydriver2:not(:checked)~.staticPlot .line15{display:none}#overlaydriver2:not(:checked)~.staticPlot .line16{display:none}#overlaydriver2:not(:checked)~.staticPlot .line18{display:none}#overlaydriver3:not(:checked)~.staticPlot .line7{display:none}#overlaydriver3:not(:checked)~.staticPlot .line9{display:none}#overlaydriver3:not(:checked)~.staticPlot .line11{display:none}#overlaydriver3:not(:checked)~.staticPlot .line19{display:none}#overlaydriver3:not(:checked)~.staticPlot .line21{display:none}#overlayrun0:not(:checked)~.staticPlot .line0{display:none}#overlayrun1:not(:checked)~.staticPlot .line1{display:none}#overlayrun2:not(:checked)~.staticPlot .line2{display:none}#overlayrun3:not(:checked)~.staticPlot .line3{display:none}#overlayrun4:not(:checked)~.staticPlot .line4{display:none}#overlayrun5:not(:checked)~.staticPlot .line5{display:none}#overlayrun6:not(:checked)~.staticPlot .line6{display:none}#overlayrun7:not(:checked)~.staticPlot .line7{display:none}#overlayrun8:not(:checked)~.staticPlot .line8{display:none}#overlayrun9:not(:checked)~.staticPlot .line9{display:none}#overlayrun10:not(:checked)~.staticPlot .line10{display:none}#overlayrun11:not(:checked)~.staticPlot .line11{display:none}#overlayrun12:not(:checked)~.staticPlot .line12{display:none}#overlayrun13:not(:checked)~.staticPlot .line13{display:none}#overlayrun14:not(:checked)~.staticPlot .line14{display:none}#overlayrun15:not(:checked)~.staticPlot .line15{display:none}#overlayrun16:not(:checked)~.staticPlot .line16{display:none}#overlayrun17:not(:checked)~.staticPlot .line17{display:none}#overlayrun18:not(:checked)~.staticPlot .line18{display:none}#overlayrun19:not(:checked)~.staticPlot .line19{display:none}#overlayrun20:not(:checked)~.staticPlot .line20{display:none}#overlayrun21:not(:checked)~.staticPlot .line21{display:none}</style><style>#readOverlayBody:has(#readLine0:not(:checked)) .line0{display:none}#readOverlayBody:has(#readLine1:not(:checked)) .line1{display:none}#readOverlayBody:has(#readLine2:not(:checked)) .line2{display:none}#readOverlayBody:has(#readLine3:not(:checked)) .line3{display:none}#readOverlayBody:has(#readLine4:not(:checked)) .line4{display:none}#readOverlayBody:has(#readLine5:not(:checked)) .line5{display:none}#readOverlayBody:has(#readLine6:not(:checked)) .line6{display:none}#readOverlayBody:has(#readLine7:not(:checked)) .line7{display:none}#readOverlayBody:has(#readLine8:not(:checked)) .line8{display:none}#readOverlayBody:has(#readLine9:not(:checked)) .line9{display:none}#readOverlayBody:has(#readLine10:not(:checked)) .line10{display:none}#readOverlayBody:has(#readLine11:not(:checked)) .line11{display:none}#readOverlayBody:has(#readLine12:not(:checked)) .line12{display:none}#readOverlayBody,.incompleteOfficial{display:none}#readOverlay:checked~#readOverlayBody,#readMetricsBody:has(#readIncomplete:checked) .incompleteOfficial{display:block}#readOverlay:checked~#readSummaryAll,#readOverlay:checked~#readSummaryOfficial,#readMetricsBody:has(#readIncomplete:checked) .fullOfficial,#fallback main:has(#readOverlay:checked)>:is(.jump,p,section){display:none}#readOverlay{position:absolute;opacity:0}#readOverlay:checked+label{color:var(--accent)}</style><style>.multi .driverTick,.multi .runTick{width:18px;height:18px;vertical-align:middle}.multi .runTick+label,.multi .driverTick+label{cursor:pointer;display:inline;line-height:2}.staticPlot{margin-top:12px}</style><div id="fallback"><main><h1>DACC Motorsport · Stint analysis</h1><p id="loadingStatus" role="status">Loading results…</p></main></div><div id="live"><header><div><span class=brand><span class=teamBadge role="img" aria-label="DACC Racing League logo"></span>DACC</span><span class=sub>MOTORSPORT</span><button class=primary onclick="document.getElementById('file').click()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 11V2M4 6l4-4 4 4M2 10v4h12v-4"/></svg>Preview local JSON</button><input type=file hidden style="display:none" id=file accept=".json"></div></header>
-<main><div class="masthead"><div class="mastCopy"><span class="season">Season 3 / Car testing</span><h1>Stint analysis</h1><p id="summaryText"></p></div><div id="featured"></div></div><div class="dashTools"><div class="resultSwitch"><button id=whichAll onclick="changeScope(false)">All results</button><button id=whichOfficial onclick="changeScope(true)">Official results</button><button id=whichMetrics onclick="showMetrics()">Metrics</button><button id=whichOverlay onclick="showOverlay()">Run overlay</button></div><label class="picker"><span class="sessionLabel">Session</span><select aria-label="Session" id=session><option value="all">All sessions</option></select></label></div><p id=info class="detailContext" hidden></p><div id=catalog></div><div id=runDetail><div id=drivers class=drivers></div><nav id=tabs></nav><div id=view></div></div><p id=notice role=status></p></main>
+<main><div class="masthead"><div class="mastCopy"><span class="season">Season 3 / Car testing</span><h1>Stint analysis</h1><p id="summaryText"></p></div><div id="featured"></div></div><div class="dashTools"><div class="resultSwitch"><button id=whichAll onclick="changeScope(false)">All results</button><button id=whichOfficial onclick="changeScope(true)">Official results</button><button id=whichMetrics onclick="showMetrics()">Metrics</button><button id=whichOverlay onclick="showOverlay()">Run overlay</button></div><label class="picker circuitPicker"><span class="sessionLabel">Circuit</span><select aria-label="Circuit" id=circuit><option value="all">All circuits</option></select></label><label class="picker sessionPicker"><span class="sessionLabel">Session</span><select aria-label="Session" id=session><option value="all">All sessions</option></select></label></div><p id=info class="detailContext" hidden></p><div id=catalog></div><div id=runDetail><div id=drivers class=drivers></div><nav id=tabs></nav><div id=view></div></div><p id=notice role=status></p></main>
 </div><script type="application/json" id="driverAccess">{}</script><script type="application/json" id="s3Data">{"sessions":[],"records":{}}</script><script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,med=a=>{a=[...a].sort((a,b)=>a-b);return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2},fmt=t=>isFinite(t)&&t>0?Math.floor(Math.round(t)/60000)+':'+(Math.round(t)%60000/1000).toFixed(3).padStart(6,'0'):'—',sec=t=>isFinite(t)?(t>0?'+':'')+(t/1000).toFixed(3)+' s':'—',pct=n=>isFinite(n)?(100*n).toFixed(1)+'%':'—'
 let sessions=[],idx=0,tab=0,strict=false,s,d,db={}
 try{db=JSON.parse(localStorage.daccS3||'{}')}catch{}
 function save(){try{localStorage.daccS3=JSON.stringify(db)}catch{$('notice').textContent='Browser storage unavailable. Changes are temporary.'}}
+function circuitMatches(track){const selected=$('circuit').value;return selected==='all'||selected===track}
+function syncCircuitOptions(){
+  const picker=$('circuit'),selected=picker.value||'all'
+  const tracks=[...new Set(sessions.map(session=>session.track))].sort((a,b)=>a.localeCompare(b))
+  picker.replaceChildren(new Option('All circuits','all'),...tracks.map(track=>new Option(track,track)))
+  picker.value=tracks.includes(selected)?selected:'all'
+}
+function syncSessionOptions(){
+  const picker=$('session'),selected=picker.value
+  picker.replaceChildren(new Option('All sessions','all'),...sessions.flatMap((session,i)=>circuitMatches(session.track)?[new Option(session.name+' · '+[...new Set(session.rows.map(row=>row.alias))].join(', '),i)]:[]))
+  picker.value=Array.from(picker.options).some(option=>option.value===selected)?selected:'all'
+}
+function changeCircuit(){
+  try{sessionStorage.setItem('dacc-stint-circuit',$('circuit').value)}catch{}
+  overlayFilters.track.clear()
+  syncSessionOptions()
+  if($('whichMetrics').getAttribute('aria-pressed')==='true')showMetrics()
+  else if($('whichOverlay').getAttribute('aria-pressed')==='true')showOverlay()
+  else if($('whichOfficial').getAttribute('aria-pressed')==='true')changeScope(true)
+  else{if($('session').value!=='all')choose();changeScope(false)}
+}
+$('circuit').onchange=changeCircuit
 function load(raw,name,source=name.replace(/\.json$/i,'')){
 if(sessions.some(item=>item.source===source)){return}
 let rows=[]
@@ -108,7 +132,9 @@ rows.push({user,alias,car,num:c.raceNumber,range:c.sessionRange,setupName:c.setu
 if(!rows.length)throw Error()
 rows.sort((x,y)=>Number(y.alias==='Matt')-Number(x.alias==='Matt'))
 sessions.push({rows,name,source,runDate:raw.runDate,track:String(raw.trackName).replaceAll('_',' ').replace(/\b\w/g,x=>x.toUpperCase()),type:raw.sessionType,wet:raw.sessionResult.isWetSession})
-$('session').add(new Option(name+' · '+[...new Set(rows.map(row=>row.alias))].join(', '),sessions.length-1));$('session').value=sessions.length-1;choose()
+syncCircuitOptions()
+if(!circuitMatches(sessions.at(-1).track)){$('circuit').value=sessions.at(-1).track;overlayFilters.track.clear()}
+syncSessionOptions();$('session').value=sessions.length-1;choose()
 }
 function choose(index=$('session').value){photo=null;s=sessions[index];$('info').textContent=[s.track==='Spa'?'Spa-Francorchamps':s.track,s.type==='FP'?'Free practice':s.type,s.wet==null?'':s.wet?'Wet':'Dry',s.rows.length+' drivers',sum(s.rows.map(r=>r.laps.length))+' laps'].filter(Boolean).join('   ·   ');pick(0)}
 $('session').onchange=()=>{
@@ -180,8 +206,10 @@ function overlayRuns() {
     id:registryId(session,r)
   }))).map((run,i) => ({...run,i}))
 }
+function scopedOverlayRuns(){return overlayRuns().filter(run=>circuitMatches(run.track))}
+function officialOverlayRuns(){return scopedOverlayRuns().filter(run=>runRegister[run.id]?.status==='Official')}
 function filteredRuns() {
-  return overlayRuns().filter(run => Object.entries(overlayFilters).every(
+  return scopedOverlayRuns().filter(run => Object.entries(overlayFilters).every(
     ([key, values]) => !values.size || values.has(run[key])
   ))
 }
@@ -192,8 +220,8 @@ function runDetailLabel(run) {
   return esc(run.track)+' · '+esc(run.session.name)+' · #'+esc(run.r.num)+' · '+esc(run.id.split('|').pop())
 }
 function overlayPanel() {
-  const runs=overlayRuns()
-  const groups=Object.entries(overlayFilters).map(([key,selected]) => {
+  const runs=scopedOverlayRuns()
+  const groups=Object.entries(overlayFilters).filter(([key])=>key!=='track'||$('circuit').value==='all').map(([key,selected]) => {
     const options=new Map(runs.map(run => [run[key], key==='driver'?run.r.alias:run[key]]))
     const inputs=[...options].sort((a,b)=>a[1].localeCompare(b[1])).map(([value,label]) =>
       '<label><input type="checkbox" data-filter="'+key+'" value="'+esc(value)+'" '+(selected.has(value)?'checked':'')+' onchange="filterRuns(this)"> '+esc(label)+'</label>'
@@ -234,7 +262,7 @@ function drawLegend(runs,official=false) {
   return '<fieldset class="lineDrivers"><legend>Drivers on chart</legend>'+groups+'</fieldset>'+runs.map(run=>'<label class="overlayKey"><input type="checkbox" '+(muted.has(run.id)?'':'checked')+' onchange="toggleLine('+run.i+',this.checked,'+official+')"><span class="lineKey" style="background:'+ink(run.i)+'"></span><span><strong>'+runTitle(run)+'</strong><small>'+runDetailLabel(run)+'</small></span></label>').join('')
 }
 function setDriverLines(index,visible,official){
-  const runs=official?overlayRuns().filter(r=>runRegister[r.id]?.status==='Official'):filteredRuns()
+  const runs=official?officialOverlayRuns():filteredRuns()
   const driver=overlayRuns()[index].driver, muted=official?mutedOfficialRuns:mutedRuns
   for(const r of runs.filter(r=>r.driver===driver)){
     if(visible)muted.delete(r.id)
@@ -243,7 +271,7 @@ function setDriverLines(index,visible,official){
   refreshOverlay(true,official)
 }
 function showOverlay(){
-  drawMasthead(dashboardRows())
+  drawMasthead(resultRows(false,'all'))
   $('runDetail').hidden=true
   $('view').innerHTML=''
   $('session').hidden=true
@@ -257,6 +285,7 @@ function drawRuns(width,runs,paceOnly){
  const w=Math.max(265,width),H=w<550?310:352,L=68,R=w-12,T=30,B=H-49
 
  if(!runs.length)return '<p>Select a run in the legend to plot its laps.</p>'
+ if(new Set(runs.map(run=>run.track)).size>1)return '<p>Select one circuit using the Circuit filter above (or deselect runs from other circuits) to compare lap times on the same scale.</p>'
  const laps=a=>paceOnly?a.m.used:a.r.laps
  const ts=runs.flatMap(a=>laps(a).map(l=>l.t))
  if(!ts.length)return '<p>No laps meet this filter. Untick Pace laps only to see all laps.</p>'
@@ -285,7 +314,7 @@ function drawRuns(width,runs,paceOnly){
 }
 function refreshOverlay(updateLegend=true,official=false){
  const el=$(official?'officialCanvas':'runCanvas');if(!el)return
- const matches=official?overlayRuns().filter(run=>runRegister[run.id]?.status==='Official'):filteredRuns()
+ const matches=official?officialOverlayRuns():filteredRuns()
  const muted=official?mutedOfficialRuns:mutedRuns
  if(updateLegend) $(official?'officialLegend':'runLegend').innerHTML=drawLegend(matches,official)
  for(const input of $(official?'officialLegend':'runLegend').querySelectorAll('[data-driver-group]')){
@@ -293,7 +322,7 @@ function refreshOverlay(updateLegend=true,official=false){
    input.indeterminate=group.some(r=>muted.has(r.id))&&group.some(r=>!muted.has(r.id))
  }
  const selected=matches.filter(run=>!muted.has(run.id)).map(run=>({...run,m:calc(run.r,official?false:strict)}))
- el.innerHTML=matches.length?drawRuns(el.clientWidth,selected,official?officialPaceOnly:paceOnly):official?'<p>No official runs available.</p>':'<p>No runs match these filters. Reset the comparison or change a selection.</p>' 
+ el.innerHTML=matches.length?drawRuns(el.clientWidth,selected,official?officialPaceOnly:paceOnly):official?'<p>No official runs available for this selection.</p>':'<p>No runs match these filters. Reset the comparison or change a selection.</p>' 
  const svg=el.querySelector('svg'),read=$(official?'officialRead':'runRead')
  read.innerHTML=svg?'<p>Tap the chart to compare times on a lap.</p>':''
  if(!svg)return
@@ -332,7 +361,7 @@ function featuredRun(rows) {
   return '<aside class="feature"><div class="featureMeta"><span>Latest run</span><strong>'+esc(row.alias)+' · #'+esc(row.num)+'</strong></div><div class="featureMain"><div><span class="clockLabel">Best valid lap</span><strong class="featureTime">'+fmt(m.best)+'</strong><small>'+esc(session.track)+' · '+esc(row.car)+setupLabel(row)+'</small></div><div class="stripBox"><div class="paceStrip" role="img" aria-label="'+times.length+' lap times, '+m.clean.length+' ACC valid">'+bars+'</div><div class="stripCaption"><span>Lap '+esc(row.laps[0].n)+'</span><span>Lap '+esc(row.laps.at(-1)?.n??0)+'</span></div></div></div></aside>'
 }
 function resultRows(official,selected) {
-  return dashboardRows().filter(x=>(!official||x.record.status==='Official') && (selected==='all'||x.si===Number(selected))).sort((a,b)=>b.session.source.localeCompare(a.session.source))
+  return dashboardRows().filter(x=>circuitMatches(x.session.track) && (!official||x.record.status==='Official') && (selected==='all'||x.si===Number(selected))).sort((a,b)=>b.session.source.localeCompare(a.session.source))
 }
 function resultList(official, interactive=true, selected="all") {
   const runs=resultRows(official,selected)
@@ -666,6 +695,9 @@ async function startDashboard(){
   }
   Object.assign(runRegister,payload.records)
   for(const item of payload.sessions)load(item.raw,item.name,item.source)
+  syncCircuitOptions()
+  try{const saved=sessionStorage.getItem('dacc-stint-circuit');if(Array.from($('circuit').options).some(option=>option.value===saved))$('circuit').value=saved}catch{}
+  syncSessionOptions()
   $('session').value='all';changeScope(false)
   document.body.classList.add('ready');if($('plot'))plot(calc(d));refreshOverlay()
   if(sessionStorage.getItem('dacc-stint-show-metrics')==='1'){
